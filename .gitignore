@@ -1,0 +1,27 @@
+# Segredos e ambiente local — nunca versionar
+.env
+.env.*
+!.env.example
+
+# Documento mestre local do bootcamp — não versionar
+prompt-bootcamp-java.md
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# Logs
+logs/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
