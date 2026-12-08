@@ -12,6 +12,9 @@ O objetivo é construir, com um iniciante em ADS, um **Library Management System
 - Crie cada pasta/camada (`domain`, `service`, `controller`, `repository`, etc.) **somente quando o conceito entrar na trilha**; não antecipe camadas.
 - Avise sempre que o usuário precisar fazer algo manual no container ("Reopen in Container") ou rodar um comando no terminal.
 
+## Retomada de sessão
+- Ao iniciar uma nova sessão, leia `docs/plans/current-status.md` para saber onde o projeto parou e qual é o próximo bloco.
+
 ## Idioma
 - **Explicações, planos, workflows e comentários de código:** português.
 - **Pastas, arquivos, classes, métodos, variáveis, DTOs, endpoints, branches e commits:** inglês.

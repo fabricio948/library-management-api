@@ -135,6 +135,7 @@ O código Java começa a aparecer na **Fase 1** (`src/main/java/...`), com os pa
 - **Fase 0 — Ambiente e estrutura:** concluída.
 - **Fase 1 — Java 25 e OOP:** em andamento — `Book`, `Member`, `Loan` e `Fine` com UUID; próximo: pacote `exception`.
 - **Evoluções futuras:** front-end Java + HTML/CSS e CORS registrados em [`docs/specs/frontend-integration.md`](docs/specs/frontend-integration.md) como backlog.
+- **Retomada:** veja [`docs/plans/current-status.md`](docs/plans/current-status.md) para o ponto exato de continuação.
 
 ## Evoluções futuras (backlog)
 - **Front-end Java + HTML/CSS em projeto separado (outra origem) e CORS:** especificado em [`docs/specs/frontend-integration.md`](docs/specs/frontend-integration.md). Não altera a ordem das Fases 0–8; será implementado quando entrar no cronograma.
