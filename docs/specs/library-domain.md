@@ -69,6 +69,9 @@ Representa a multa por atraso na devolução.
 
 > Estas regras são o ponto de partida; evoluções serão registradas aqui antes de virar código.
 
+## Evolução planejada
+- **Identificadores:** hoje as entidades usam `Long`. Em um bloco de `refactor` ainda na Fase 1, os IDs de `Book`, `Member`, `Loan` e `Fine` serão migrados para **UUID** (`java.util.UUID`, ex.: `550e8400-e29b-41d4-a716-446655440000`), gerando identificadores aleatórios e únicos. Código e este documento serão atualizados no mesmo bloco.
+
 ## Responsabilidade deste documento
 **Tipo:** documento do projeto — **não é código** e não é executado.
 **Para que serve:** descrever **o que o sistema gerencia** (livros, membros, empréstimos e multas) e **quais regras de negócio** valem. O código das próximas fases deve implementar o que está aqui; este arquivo é a referência do negócio, não a implementação.
