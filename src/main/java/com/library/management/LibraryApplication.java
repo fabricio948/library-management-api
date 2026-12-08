@@ -1,6 +1,7 @@
 package com.library.management;
 
 import com.library.management.domain.Book;
+import com.library.management.domain.Member;
 
 /**
  * Ponto de entrada temporário da Fase 1.
@@ -35,5 +36,17 @@ public class LibraryApplication {
 
         book.returnCopy();
         System.out.println("Após 1 devolução:   " + book);
+
+        Member member = new Member(1L, "Ada Lovelace", "ada@example.com");
+        System.out.println();
+        System.out.println("Membro: " + member);
+        System.out.println("Ativo? " + member.isActive());
+
+        member.deactivate();
+        System.out.println("Após desativar: " + member);
+        System.out.println("Ativo? " + member.isActive());
+
+        member.activate();
+        System.out.println("Após reativar:  " + member);
     }
 }
