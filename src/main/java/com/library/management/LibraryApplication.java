@@ -1,6 +1,7 @@
 package com.library.management;
 
 import com.library.management.domain.Book;
+import com.library.management.domain.Fine;
 import com.library.management.domain.Loan;
 import com.library.management.domain.Member;
 
@@ -64,5 +65,11 @@ public class LibraryApplication {
         loan.returnLoan(LocalDate.of(2026, 12, 24));
         System.out.println("Após devolução: " + loan);
         System.out.println("Livro após devolução:   " + book);
+
+        Fine fine = new Fine(1L, loan);
+        System.out.println();
+        System.out.println("Multa: " + fine);
+        fine.pay();
+        System.out.println("Após pagamento: " + fine);
     }
 }
