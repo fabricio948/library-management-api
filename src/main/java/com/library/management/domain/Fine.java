@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.temporal.ChronoUnit;
 import java.util.Objects;
+import java.util.UUID;
 
 /**
  * Representa a multa por atraso na devolução de um empréstimo.
@@ -16,13 +17,13 @@ public class Fine {
 
     public static final BigDecimal FINE_PER_DAY = new BigDecimal("2.00");
 
-    private final Long id;
+    private final UUID id;
     private final Loan loan;
     private final BigDecimal amount;
 
     private FineStatus status;
 
-    public Fine(Long id, Loan loan) {
+    public Fine(UUID id, Loan loan) {
         this.id = Objects.requireNonNull(id, "id must not be null");
         this.loan = Objects.requireNonNull(loan, "loan must not be null");
 
@@ -55,7 +56,7 @@ public class Fine {
         return status == FineStatus.PENDING;
     }
 
-    public Long getId() {
+    public UUID getId() {
         return id;
     }
 
@@ -79,7 +80,7 @@ public class Fine {
 
     @Override
     public String toString() {
-        return "Fine{id=%d, loanId=%d, amount=%s, status=%s}"
+        return "Fine{id=%s, loanId=%s, amount=%s, status=%s}"
                 .formatted(id, loan.getId(), amount, status);
     }
 }

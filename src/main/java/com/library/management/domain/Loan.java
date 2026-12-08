@@ -2,6 +2,7 @@ package com.library.management.domain;
 
 import java.time.LocalDate;
 import java.util.Objects;
+import java.util.UUID;
 
 /**
  * Representa o empréstimo de um livro para um membro.
@@ -13,7 +14,7 @@ public class Loan {
 
     public static final int LOAN_PERIOD_DAYS = 14;
 
-    private final Long id;
+    private final UUID id;
     private final Book book;
     private final Member member;
     private final LocalDate loanDate;
@@ -22,7 +23,7 @@ public class Loan {
     private LocalDate returnDate;
     private LoanStatus status;
 
-    public Loan(Long id, Book book, Member member, LocalDate loanDate) {
+    public Loan(UUID id, Book book, Member member, LocalDate loanDate) {
         this.id = Objects.requireNonNull(id, "id must not be null");
         this.book = Objects.requireNonNull(book, "book must not be null");
         this.member = Objects.requireNonNull(member, "member must not be null");
@@ -69,7 +70,7 @@ public class Loan {
         }
     }
 
-    public Long getId() {
+    public UUID getId() {
         return id;
     }
 
@@ -99,7 +100,7 @@ public class Loan {
 
     @Override
     public String toString() {
-        return "Loan{id=%d, book='%s', member='%s', loanDate=%s, dueDate=%s, returnDate=%s, status=%s}"
+        return "Loan{id=%s, book='%s', member='%s', loanDate=%s, dueDate=%s, returnDate=%s, status=%s}"
                 .formatted(id, book.getTitle(), member.getName(), loanDate, dueDate, returnDate, status);
     }
 }

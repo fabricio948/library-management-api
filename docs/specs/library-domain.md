@@ -10,7 +10,7 @@ Representa um título do acervo.
 
 | Campo | Tipo | Observação |
 |---|---|---|
-| `id` | `Long` | Identificador. |
+| `id` | `UUID` | Identificador gerado com `UUID.randomUUID()`. |
 | `title` | `String` | Título do livro. |
 | `author` | `String` | Autor. |
 | `isbn` | `String` | Identificador único do livro. |
@@ -24,7 +24,7 @@ Representa a pessoa que pode pegar livros emprestados.
 
 | Campo | Tipo | Observação |
 |---|---|---|
-| `id` | `Long` | Identificador. |
+| `id` | `UUID` | Identificador gerado com `UUID.randomUUID()`. |
 | `name` | `String` | Nome completo. |
 | `email` | `String` | Único no sistema. |
 | `status` | `MemberStatus` | `ACTIVE` ou `INACTIVE`. |
@@ -34,7 +34,7 @@ Representa um empréstimo de um livro para um membro.
 
 | Campo | Tipo | Observação |
 |---|---|---|
-| `id` | `Long` | Identificador. |
+| `id` | `UUID` | Identificador gerado com `UUID.randomUUID()`. |
 | `book` | `Book` | Livro emprestado. |
 | `member` | `Member` | Membro que pegou o livro. |
 | `loanDate` | `LocalDate` | Data do empréstimo. |
@@ -47,7 +47,7 @@ Representa a multa por atraso na devolução.
 
 | Campo | Tipo | Observação |
 |---|---|---|
-| `id` | `Long` | Identificador. |
+| `id` | `UUID` | Identificador gerado com `UUID.randomUUID()`. |
 | `loan` | `Loan` | Empréstimo que originou a multa. |
 | `amount` | `BigDecimal` | Valor da multa. |
 | `status` | `FineStatus` | `PENDING`, `PAID` ou `WAIVED`. |
@@ -69,8 +69,10 @@ Representa a multa por atraso na devolução.
 
 > Estas regras são o ponto de partida; evoluções serão registradas aqui antes de virar código.
 
-## Evolução planejada
-- **Identificadores:** hoje as entidades usam `Long`. Em um bloco de `refactor` ainda na Fase 1, os IDs de `Book`, `Member`, `Loan` e `Fine` serão migrados para **UUID** (`java.util.UUID`, ex.: `550e8400-e29b-41d4-a716-446655440000`), gerando identificadores aleatórios e únicos. Código e este documento serão atualizados no mesmo bloco.
+## Identificadores
+- Todas as entidades usam **UUID** (`java.util.UUID`), gerado com `UUID.randomUUID()` na criação.
+- Os IDs são aleatórios, únicos e não sequenciais, no formato `8-4-4-4-12` (ex.: `550e8400-e29b-41d4-a716-446655440000`).
+- A partir da Fase 4, a geração do identificador poderá ser delegada ao JPA.
 
 ## Responsabilidade deste documento
 **Tipo:** documento do projeto — **não é código** e não é executado.

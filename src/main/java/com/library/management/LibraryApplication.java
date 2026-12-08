@@ -6,6 +6,7 @@ import com.library.management.domain.Loan;
 import com.library.management.domain.Member;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
 /**
  * Ponto de entrada temporário da Fase 1.
@@ -17,7 +18,7 @@ public class LibraryApplication {
 
     public static void main(String[] args) {
         Book book = new Book(
-                1L,
+                UUID.randomUUID(),
                 "Clean Code",
                 "Robert C. Martin",
                 "9780132350884",
@@ -41,7 +42,7 @@ public class LibraryApplication {
         book.returnCopy();
         System.out.println("Após 1 devolução:   " + book);
 
-        Member member = new Member(1L, "Ada Lovelace", "ada@example.com");
+        Member member = new Member(UUID.randomUUID(), "Ada Lovelace", "ada@example.com");
         System.out.println();
         System.out.println("Membro: " + member);
         System.out.println("Ativo? " + member.isActive());
@@ -53,7 +54,7 @@ public class LibraryApplication {
         member.activate();
         System.out.println("Após reativar:  " + member);
 
-        Loan loan = new Loan(1L, book, member, LocalDate.of(2026, 12, 8));
+        Loan loan = new Loan(UUID.randomUUID(), book, member, LocalDate.of(2026, 12, 8));
         System.out.println();
         System.out.println("Empréstimo: " + loan);
         System.out.println("Livro após empréstimo:  " + book);
@@ -66,7 +67,7 @@ public class LibraryApplication {
         System.out.println("Após devolução: " + loan);
         System.out.println("Livro após devolução:   " + book);
 
-        Fine fine = new Fine(1L, loan);
+        Fine fine = new Fine(UUID.randomUUID(), loan);
         System.out.println();
         System.out.println("Multa: " + fine);
         fine.pay();

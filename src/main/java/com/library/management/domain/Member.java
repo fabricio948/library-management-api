@@ -1,6 +1,7 @@
 package com.library.management.domain;
 
 import java.util.Objects;
+import java.util.UUID;
 import java.util.regex.Pattern;
 
 /**
@@ -15,13 +16,13 @@ public class Member {
     private static final Pattern EMAIL_PATTERN =
             Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
 
-    private final Long id;
+    private final UUID id;
     private final String name;
     private final String email;
 
     private MemberStatus status;
 
-    public Member(Long id, String name, String email) {
+    public Member(UUID id, String name, String email) {
         this.id = Objects.requireNonNull(id, "id must not be null");
         this.name = requireText(name, "name");
         this.email = requireEmail(email);
@@ -40,7 +41,7 @@ public class Member {
         return status == MemberStatus.ACTIVE;
     }
 
-    public Long getId() {
+    public UUID getId() {
         return id;
     }
 
@@ -73,7 +74,7 @@ public class Member {
 
     @Override
     public String toString() {
-        return "Member{id=%d, name='%s', email='%s', status=%s}"
+        return "Member{id=%s, name='%s', email='%s', status=%s}"
                 .formatted(id, name, email, status);
     }
 }

@@ -1,6 +1,7 @@
 package com.library.management.domain;
 
 import java.util.Objects;
+import java.util.UUID;
 
 /**
  * Representa um livro do acervo.
@@ -11,7 +12,7 @@ import java.util.Objects;
  */
 public class Book {
 
-    private final Long id;
+    private final UUID id;
     private final String title;
     private final String author;
     private final String isbn;
@@ -22,7 +23,7 @@ public class Book {
     private int availableCopies;
 
     public Book(
-            Long id,
+            UUID id,
             String title,
             String author,
             String isbn,
@@ -63,7 +64,7 @@ public class Book {
         return availableCopies > 0;
     }
 
-    public Long getId() {
+    public UUID getId() {
         return id;
     }
 
@@ -105,7 +106,7 @@ public class Book {
 
     @Override
     public String toString() {
-        return "Book{id=%d, title='%s', author='%s', available=%d/%d}"
+        return "Book{id=%s, title='%s', author='%s', available=%d/%d}"
                 .formatted(id, title, author, availableCopies, totalCopies);
     }
 }
