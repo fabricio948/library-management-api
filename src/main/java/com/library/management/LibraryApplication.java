@@ -1,7 +1,10 @@
 package com.library.management;
 
 import com.library.management.domain.Book;
+import com.library.management.domain.Loan;
 import com.library.management.domain.Member;
+
+import java.time.LocalDate;
 
 /**
  * Ponto de entrada temporário da Fase 1.
@@ -48,5 +51,18 @@ public class LibraryApplication {
 
         member.activate();
         System.out.println("Após reativar:  " + member);
+
+        Loan loan = new Loan(1L, book, member, LocalDate.of(2026, 12, 8));
+        System.out.println();
+        System.out.println("Empréstimo: " + loan);
+        System.out.println("Livro após empréstimo:  " + book);
+        System.out.println("Atrasado em 2026-12-23? " + loan.isOverdue(LocalDate.of(2026, 12, 23)));
+
+        loan.markOverdue(LocalDate.of(2026, 12, 23));
+        System.out.println("Após marcar atraso: " + loan);
+
+        loan.returnLoan(LocalDate.of(2026, 12, 24));
+        System.out.println("Após devolução: " + loan);
+        System.out.println("Livro após devolução:   " + book);
     }
 }
