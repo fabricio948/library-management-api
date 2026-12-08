@@ -137,4 +137,4 @@ O código Java começa a aparecer na **Fase 1** (`src/main/java/...`), com os pa
 - **Evoluções futuras:** front-end Java + HTML/CSS e CORS registrados em [`docs/specs/frontend-integration.md`](docs/specs/frontend-integration.md) como backlog.
 
 ## Evoluções futuras (backlog)
-- **Front-end Java + HTML/CSS embutido e CORS:** especificado em [`docs/specs/frontend-integration.md`](docs/specs/frontend-integration.md). Não altera a ordem das Fases 0–8; será implementado quando entrar no cronograma.
+- **Front-end Java + HTML/CSS em projeto separado (outra origem) e CORS:** especificado em [`docs/specs/frontend-integration.md`](docs/specs/frontend-integration.md). Não altera a ordem das Fases 0–8; será implementado quando entrar no cronograma.

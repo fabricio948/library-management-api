@@ -4,16 +4,19 @@
 **Evolução futura (backlog).** Este documento registra um requisito para depois da trilha principal. Ele **não altera** a ordem das Fases 0–8 nem o cronograma atual.
 
 ## Contexto
-O projeto terá, no futuro, um front-end com **Java + HTML/CSS embutido** (renderização no servidor) para consumir a API REST. Quando o front-end for servido de uma origem diferente da API (outra porta, host ou aplicação), o navegador aplicará a política de mesma origem, e será necessário **habilitar CORS** na API.
+O projeto terá, no futuro, um front-end com **Java + HTML/CSS embutido** (renderização no servidor) para consumir a API REST. O front-end ficará em **uma pasta/projeto separado**, portanto será servido de **outra origem** (porta/host diferente). O navegador aplicará a política de mesma origem, e a API precisará de **CORS habilitado** para permitir o acesso.
 
 ## Escopo previsto
-- Front-end em Java com HTML/CSS embutido (templates server-side ou aplicação separada).
+- Front-end em Java com HTML/CSS embutido, em um **projeto separado** (outra pasta).
 - Consumo dos endpoints REST da API.
-- Configuração de CORS para a origem do front-end.
+- Configuração de CORS na API para permitir a origem do front-end (desenvolvimento e produção).
 
 ## Diretrizes para quando o bloco começar
 - Criar a configuração no pacote `config` (ex.: `WebMvcConfigurer` ou `CorsConfigurationSource`).
 - Ler as origens permitidas do `.env` (ex.: `CORS_ALLOWED_ORIGINS`), sem hardcode.
+  ```bash
+  CORS_ALLOWED_ORIGINS=http://localhost:3000   # ajustar à porta real do front-end
+  ```
 - Restringir métodos e headers ao necessário; não usar `*` quando houver credenciais.
 - Documentar as origens de desenvolvimento e produção.
 - Testar o preflight (`OPTIONS`) e os endpoints reais no Bruno/navegador.

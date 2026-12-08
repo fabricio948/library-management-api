@@ -26,7 +26,7 @@ O objetivo é construir, com um iniciante em ADS, um **Library Management System
 6. **Modularidade:** manter a arquitetura pronta para evoluções futuras (ex.: upload de imagens) sem quebrar o que já existe; tratar cada evolução apenas quando ela entrar na trilha.
 
 ## Evoluções futuras registradas
-- **Front-end Java + HTML/CSS embutido e CORS:** ver `docs/specs/frontend-integration.md`. É backlog: não implementar antes do bloco correspondente, para não antecipar camadas nem alterar o cronograma.
+- **Front-end Java + HTML/CSS em projeto separado (outra origem) e CORS:** ver `docs/specs/frontend-integration.md`. É backlog: não implementar antes do bloco correspondente, para não antecipar camadas nem alterar o cronograma.
 
 ## Git
 - Branches no padrão `study/<topic>`.
