@@ -25,6 +25,9 @@ O objetivo é construir, com um iniciante em ADS, um **Library Management System
 5. **REST + Bruno:** verbos HTTP adequados (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`); status corretos (`200`, `201`, `204`, `400`, `404`, `409`, `401`, `403`); URLs RESTful plurais em inglês (ex.: `/api/v1/books`); erros consistentes; testes no Bruno a partir da Fase 3.
 6. **Modularidade:** manter a arquitetura pronta para evoluções futuras (ex.: upload de imagens) sem quebrar o que já existe; tratar cada evolução apenas quando ela entrar na trilha.
 
+## Evoluções futuras registradas
+- **Front-end Java + HTML/CSS embutido e CORS:** ver `docs/specs/frontend-integration.md`. É backlog: não implementar antes do bloco correspondente, para não antecipar camadas nem alterar o cronograma.
+
 ## Git
 - Branches no padrão `study/<topic>`.
 - **Conventional Commits em inglês:** `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.

@@ -112,6 +112,7 @@ claude                 # abre o Claude Code dentro do container
 | `docs/workflows/lesson-workflow.md` | **Projeto** (documento) | Como cada bloco de trabalho funciona. Não é código. |
 | `docs/standards/coding-standards.md` | **Projeto** (documento) | Regras que o código deve seguir. Orienta o código, mas não faz parte dele. |
 | `docs/specs/library-domain.md` | **Projeto** (documento) | O que o sistema gerencia e as regras de negócio. Não é código. |
+| `docs/specs/frontend-integration.md` | **Projeto** (documento) | Requisito futuro de front-end Java + HTML/CSS e CORS (backlog, fora da trilha principal). Não é código. |
 | `docs/plans/roadmap.md` | **Projeto** (documento) | Ordem das fases e próximo passo. Não é código. |
 | `README.md` | **Projeto** (documento) | Este guia de uso e visão geral. Não é código. |
 
@@ -131,5 +132,9 @@ O código Java começa a aparecer na **Fase 1** (`src/main/java/...`), com os pa
 - O `git push` é feito pelo autor do projeto; o agente nunca executa push.
 
 ## Estado atual
-- **Fase 0 — Ambiente e estrutura:** Dev Container funcional (Java 25, Maven, MySQL, Claude Code), documentação base e Git iniciado.
-- Próxima: **Fase 1 — Java 25 e OOP** (`domain` e `exception`).
+- **Fase 0 — Ambiente e estrutura:** concluída.
+- **Fase 1 — Java 25 e OOP:** em andamento — `Book`, `Member`, `Loan` e `Fine` com UUID; próximo: pacote `exception`.
+- **Evoluções futuras:** front-end Java + HTML/CSS e CORS registrados em [`docs/specs/frontend-integration.md`](docs/specs/frontend-integration.md) como backlog.
+
+## Evoluções futuras (backlog)
+- **Front-end Java + HTML/CSS embutido e CORS:** especificado em [`docs/specs/frontend-integration.md`](docs/specs/frontend-integration.md). Não altera a ordem das Fases 0–8; será implementado quando entrar no cronograma.

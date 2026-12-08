@@ -50,6 +50,9 @@ Cada fase só começa após a validação da anterior. O projeto evolui de Java 
 - Memória, MCP e controle de permissões.
 - **Concluída quando:** o agente executa ferramentas reais com permissões controladas.
 
+## Evoluções futuras (fora da trilha principal)
+- **Front-end Java + HTML/CSS embutido e CORS:** especificado em `docs/specs/frontend-integration.md`. Implementar somente quando entrar no cronograma; não altera a ordem das Fases 0–8.
+
 ## Critérios gerais
 - Blocos pequenos, explicados e validados.
 - Commits em inglês ao final de cada bloco aprovado.
