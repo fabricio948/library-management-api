@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
  * <p>Os dados de identificação são imutáveis. O status é privado e só muda
  * pelos métodos de comportamento, preservando o encapsulamento.</p>
  */
-public class Member {
+public class Member implements Identifiable {
 
     // Validação simples de formato; a validação completa de contrato entra na Fase 3 com @Valid.
     private static final Pattern EMAIL_PATTERN =
@@ -41,6 +41,7 @@ public class Member {
         return status == MemberStatus.ACTIVE;
     }
 
+    @Override
     public UUID getId() {
         return id;
     }

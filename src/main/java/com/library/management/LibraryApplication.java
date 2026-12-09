@@ -2,6 +2,7 @@ package com.library.management;
 
 import com.library.management.domain.Book;
 import com.library.management.domain.Fine;
+import com.library.management.domain.Identifiable;
 import com.library.management.domain.Loan;
 import com.library.management.domain.Member;
 import com.library.management.exception.BookCopyNotBorrowedException;
@@ -80,6 +81,7 @@ public class LibraryApplication {
         fine.pay();
         System.out.println("Após pagamento: " + fine);
 
+        demonstratePolymorphism(book, member, loan, fine);
         demonstrateDomainExceptions();
     }
 
@@ -152,6 +154,25 @@ public class LibraryApplication {
         } catch (FineNotApplicableException exception) {
             printCaught(exception);
         }
+    }
+
+    /**
+     * Mostra o contrato {@link Identifiable} apontando para objetos concretos
+     * diferentes: os métodos abaixo conhecem apenas o contrato, não Book,
+     * Member, Loan nem Fine.
+     */
+    private static void demonstratePolymorphism(Book book, Member member, Loan loan, Fine fine) {
+        System.out.println();
+        System.out.println("== Polymorphism ==");
+
+        Identifiable[] entries = { book, member, loan, fine };
+        for (Identifiable entry : entries) {
+            printIdentity(entry);
+        }
+    }
+
+    private static void printIdentity(Identifiable entry) {
+        System.out.println(entry.getClass().getSimpleName() + " -> " + entry.getId());
     }
 
     private static void printCaught(DomainException exception) {

@@ -91,6 +91,7 @@ de quem chama; exceção de domínio é regra de negócio violada com dados vál
 
 ## Identificadores
 - Todas as entidades usam **UUID** (`java.util.UUID`), gerado com `UUID.randomUUID()` na criação.
+- As quatro entidades implementam a interface `Identifiable` (`UUID getId()`), permitindo tratá-las de forma polimórfica quando só o identificador importa.
 - Os IDs são aleatórios, únicos e não sequenciais, no formato `8-4-4-4-12` (ex.: `550e8400-e29b-41d4-a716-446655440000`).
 - A partir da Fase 4, a geração do identificador poderá ser delegada ao JPA.
 

@@ -16,7 +16,7 @@ import java.util.UUID;
  * arredondamento de {@code double}. A multa só pode ser criada para um
  * empréstimo devolvido com atraso.</p>
  */
-public class Fine {
+public class Fine implements Identifiable {
 
     public static final BigDecimal FINE_PER_DAY = new BigDecimal("2.00");
 
@@ -59,6 +59,7 @@ public class Fine {
         return status == FineStatus.PENDING;
     }
 
+    @Override
     public UUID getId() {
         return id;
     }

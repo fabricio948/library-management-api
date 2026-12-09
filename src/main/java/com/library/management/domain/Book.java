@@ -13,7 +13,7 @@ import java.util.UUID;
  * é privado e só muda pelos métodos de comportamento, para que a própria classe
  * garanta as regras (encapsulamento).</p>
  */
-public class Book {
+public class Book implements Identifiable {
 
     private final UUID id;
     private final String title;
@@ -67,6 +67,7 @@ public class Book {
         return availableCopies > 0;
     }
 
+    @Override
     public UUID getId() {
         return id;
     }

@@ -13,7 +13,7 @@ import java.util.UUID;
  * <p>Demonstra composição: um {@link Loan} conhece um {@link Book} e um
  * {@link Member}. A criação reserva um exemplar e a devolução o libera.</p>
  */
-public class Loan {
+public class Loan implements Identifiable {
 
     public static final int LOAN_PERIOD_DAYS = 14;
 
@@ -70,6 +70,7 @@ public class Loan {
         }
     }
 
+    @Override
     public UUID getId() {
         return id;
     }
