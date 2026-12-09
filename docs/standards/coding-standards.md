@@ -52,7 +52,7 @@ controller → service → repository
 - Nome dos testes em inglês, descrevendo o comportamento esperado.
 
 ## Git
-- Branch `study/<topic>`.
+- Commits diretamente na `main` (projeto de estudo, sem branches de tópico).
 - Conventional Commits em inglês.
 - Nunca versionar `.env`, credenciais ou o `prompt-bootcamp-java.md`.
 

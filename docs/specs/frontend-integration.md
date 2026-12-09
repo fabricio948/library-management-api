@@ -24,7 +24,7 @@ O projeto terá, no futuro, um front-end com **Java + HTML/CSS embutido** (rende
 
 ## Onde entra no processo
 - Não criar uma nova fase agora.
-- Quando o front-end entrar no cronograma, criar um bloco próprio na fase correspondente e a branch `study/frontend-integration`.
+- Quando o front-end entrar no cronograma, criar um bloco próprio na fase correspondente, com commits na `main`.
 - Este documento deve ser atualizado com as decisões reais antes de qualquer implementação.
 
 ## Responsabilidade deste documento

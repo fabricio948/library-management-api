@@ -127,7 +127,7 @@ O código Java começa a aparecer na **Fase 1** (`src/main/java/...`), com os pa
 
 ## Fluxo de trabalho e Git
 - Trabalho em **blocos pequenos**: anunciar → explicar → criar → validar → commitar.
-- Branches de estudo: `study/<topic>`.
+- Commits diretamente na `main` (projeto de estudo, sem branches de tópico nem PRs).
 - **Conventional Commits** em inglês: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.
 - O `git push` é feito pelo autor do projeto; o agente nunca executa push.
 

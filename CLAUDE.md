@@ -32,7 +32,7 @@ O objetivo é construir, com um iniciante em ADS, um **Library Management System
 - **Front-end Java + HTML/CSS em projeto separado (outra origem) e CORS:** ver `docs/specs/frontend-integration.md`. É backlog: não implementar antes do bloco correspondente, para não antecipar camadas nem alterar o cronograma.
 
 ## Git
-- Branches no padrão `study/<topic>`.
+- Projeto de estudo: trabalhar **diretamente na branch `main`**, sem branches de tópico nem PRs.
 - **Conventional Commits em inglês:** `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.
 - Ao final de cada bloco aprovado: mostrar `git status` e `git diff`, traduzir a mensagem ao usuário e executar `git add`/`git commit`.
 - **Nunca** executar `git push` (o usuário faz) nem comandos destrutivos.

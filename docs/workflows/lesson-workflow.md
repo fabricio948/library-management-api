@@ -35,7 +35,7 @@ docker exec -it library-bootcamp-mysql-1 sh -c \
 ```
 
 ## Git
-- Branch por tópico: `study/<topic>`.
+- Commits diretamente na `main` (projeto de estudo, sem branches por tópico).
 - Commits em inglês: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.
 - Antes de commitar: mostrar `git status`/`git diff` e traduzir a mensagem.
 - Nunca versionar `.env`, senhas, chaves ou o `prompt-bootcamp-java.md`.
