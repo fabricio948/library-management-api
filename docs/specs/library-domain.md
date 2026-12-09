@@ -52,6 +52,10 @@ Representa a multa por atraso na devolução.
 | `amount` | `BigDecimal` | Valor da multa. |
 | `status` | `FineStatus` | `PENDING`, `PAID` ou `WAIVED`. |
 
+## Visões de leitura
+- `BookSummary` é um `record` imutável (`id`, `title`, `author`, `availableCopies`) usado para listagens e exibição.
+- É um **snapshot**: reflete o estado do livro no momento da criação e não muda quando o `Book` muda. Não substitui a entidade nem é persistido.
+
 ## Relacionamentos
 - `Member` 1:N `Loan` — um membro pode ter vários empréstimos.
 - `Book` 1:N `Loan` — um livro pode ter vários empréstimos ao longo do tempo.

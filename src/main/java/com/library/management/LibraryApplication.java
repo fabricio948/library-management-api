@@ -1,6 +1,7 @@
 package com.library.management;
 
 import com.library.management.domain.Book;
+import com.library.management.domain.BookSummary;
 import com.library.management.domain.Fine;
 import com.library.management.domain.Identifiable;
 import com.library.management.domain.Loan;
@@ -82,6 +83,7 @@ public class LibraryApplication {
         System.out.println("Após pagamento: " + fine);
 
         demonstratePolymorphism(book, member, loan, fine);
+        demonstrateRecords();
         demonstrateDomainExceptions();
     }
 
@@ -173,6 +175,33 @@ public class LibraryApplication {
 
     private static void printIdentity(Identifiable entry) {
         System.out.println(entry.getClass().getSimpleName() + " -> " + entry.getId());
+    }
+
+    /**
+     * Mostra que um {@code record} é um snapshot imutável: o resumo criado
+     * antes do empréstimo não muda quando o livro muda depois.
+     */
+    private static void demonstrateRecords() {
+        System.out.println();
+        System.out.println("== Records ==");
+
+        Book book = new Book(
+                UUID.randomUUID(),
+                "The Pragmatic Programmer",
+                "Andrew Hunt",
+                "9780201616224",
+                "Software Engineering",
+                "",
+                2
+        );
+
+        BookSummary before = BookSummary.from(book);
+        book.borrowCopy();
+        BookSummary after = BookSummary.from(book);
+
+        System.out.println("Snapshot antes:  " + before);
+        System.out.println("Snapshot depois: " + after);
+        System.out.println("O snapshot 'antes' não mudou: " + before);
     }
 
     private static void printCaught(DomainException exception) {
