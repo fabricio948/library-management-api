@@ -58,8 +58,9 @@ Representa a multa por atraso na devolução.
 
 ## Catálogo em memória
 - `LibraryCatalog` mantém os livros em um `List<Book>` na memória (sem persistência; o repositório entra na Fase 4).
-- Operações: adicionar, listar todos, buscar por `id` (`Optional<Book>`) e listar disponíveis.
+- Operações: adicionar, listar todos, buscar por `id` (`Optional<Book>`), listar disponíveis, listar títulos e contar disponíveis.
 - A lista interna é privada; `getBooks()` devolve uma cópia imutável.
+- As consultas usam streams (`filter`, `map`, `findFirst`, `count`) e não alteram a lista original.
 
 ## Relacionamentos
 - `Member` 1:N `Loan` — um membro pode ter vários empréstimos.

@@ -27,22 +27,30 @@ public class LibraryCatalog {
 
     public Optional<Book> findById(UUID id) {
         Objects.requireNonNull(id, "id must not be null");
-        for (Book book : books) {
-            if (book.getId().equals(id)) {
-                return Optional.of(book);
-            }
-        }
-        return Optional.empty();
+        // findFirst casa com Optional: o livro pode não existir.
+        return books.stream()
+                .filter(book -> book.getId().equals(id))
+                .findFirst();
     }
 
     public List<Book> findAvailable() {
-        List<Book> available = new ArrayList<>();
-        for (Book book : books) {
-            if (book.isAvailable()) {
-                available.add(book);
-            }
-        }
-        return List.copyOf(available);
+        // filter + toList: declara o que queremos, sem acumulador manual.
+        return books.stream()
+                .filter(Book::isAvailable)
+                .toList();
+    }
+
+    public List<String> findTitles() {
+        // map transforma cada Book no seu título.
+        return books.stream()
+                .map(Book::getTitle)
+                .toList();
+    }
+
+    public long countAvailable() {
+        return books.stream()
+                .filter(Book::isAvailable)
+                .count();
     }
 
     public int size() {

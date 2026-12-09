@@ -240,6 +240,11 @@ public class LibraryApplication {
             System.out.println("Busca por ID não encontrou o livro");
         }
         System.out.println("ID inexistente encontrado? " + catalog.findById(UUID.randomUUID()).isPresent());
+
+        System.out.println();
+        System.out.println("== Streams ==");
+        System.out.println("Títulos (map): " + catalog.findTitles());
+        System.out.println("Disponíveis (count): " + catalog.countAvailable());
     }
 
     private static Book newBook(String title, String author, String isbn, int totalCopies) {
