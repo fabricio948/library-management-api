@@ -6,6 +6,9 @@
 # Documento mestre local do bootcamp — não versionar
 prompt-bootcamp-java.md
 
+# Documento local de retomada — não versionar
+docs/plans/current-status.md
+
 # Java / Maven
 target/
 *.class
