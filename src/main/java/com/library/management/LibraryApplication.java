@@ -4,6 +4,7 @@ import com.library.management.domain.Book;
 import com.library.management.domain.BookSummary;
 import com.library.management.domain.Fine;
 import com.library.management.domain.Identifiable;
+import com.library.management.domain.LibraryCatalog;
 import com.library.management.domain.Loan;
 import com.library.management.domain.Member;
 import com.library.management.exception.BookCopyNotBorrowedException;
@@ -15,6 +16,7 @@ import com.library.management.exception.LoanAlreadyReturnedException;
 import com.library.management.exception.MemberInactiveException;
 
 import java.time.LocalDate;
+import java.util.Optional;
 import java.util.UUID;
 
 /**
@@ -84,6 +86,7 @@ public class LibraryApplication {
 
         demonstratePolymorphism(book, member, loan, fine);
         demonstrateRecords();
+        demonstrateCollections();
         demonstrateDomainExceptions();
     }
 
@@ -202,6 +205,53 @@ public class LibraryApplication {
         System.out.println("Snapshot antes:  " + before);
         System.out.println("Snapshot depois: " + after);
         System.out.println("O snapshot 'antes' não mudou: " + before);
+    }
+
+    /**
+     * Mostra as operações básicas de uma coleção encapsulada no catálogo:
+     * adicionar, contar, iterar, filtrar e buscar por id.
+     */
+    private static void demonstrateCollections() {
+        System.out.println();
+        System.out.println("== Collections ==");
+
+        LibraryCatalog catalog = new LibraryCatalog();
+        Book cleanCode = newBook("Clean Code", "Robert C. Martin", "9780132350884", 1);
+        Book effectiveJava = newBook("Effective Java", "Joshua Bloch", "9780134685991", 2);
+        Book refactoring = newBook("Refactoring", "Martin Fowler", "9780134757599", 1);
+
+        catalog.add(cleanCode);
+        catalog.add(effectiveJava);
+        catalog.add(refactoring);
+
+        System.out.println("Livros no catálogo: " + catalog.size());
+        for (Book book : catalog.getBooks()) {
+            System.out.println(" - " + book.getTitle() + " (disponíveis: " + book.getAvailableCopies() + ")");
+        }
+
+        // Empresta o único exemplar de Clean Code: ele deixa de estar disponível.
+        cleanCode.borrowCopy();
+        System.out.println("Disponíveis após 1 empréstimo: " + catalog.findAvailable().size());
+
+        Optional<Book> found = catalog.findById(effectiveJava.getId());
+        if (found.isPresent()) {
+            System.out.println("Busca por ID encontrou: " + found.get().getTitle());
+        } else {
+            System.out.println("Busca por ID não encontrou o livro");
+        }
+        System.out.println("ID inexistente encontrado? " + catalog.findById(UUID.randomUUID()).isPresent());
+    }
+
+    private static Book newBook(String title, String author, String isbn, int totalCopies) {
+        return new Book(
+                UUID.randomUUID(),
+                title,
+                author,
+                isbn,
+                "Software Engineering",
+                "",
+                totalCopies
+        );
     }
 
     private static void printCaught(DomainException exception) {

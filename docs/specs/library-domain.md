@@ -56,6 +56,11 @@ Representa a multa por atraso na devolução.
 - `BookSummary` é um `record` imutável (`id`, `title`, `author`, `availableCopies`) usado para listagens e exibição.
 - É um **snapshot**: reflete o estado do livro no momento da criação e não muda quando o `Book` muda. Não substitui a entidade nem é persistido.
 
+## Catálogo em memória
+- `LibraryCatalog` mantém os livros em um `List<Book>` na memória (sem persistência; o repositório entra na Fase 4).
+- Operações: adicionar, listar todos, buscar por `id` (`Optional<Book>`) e listar disponíveis.
+- A lista interna é privada; `getBooks()` devolve uma cópia imutável.
+
 ## Relacionamentos
 - `Member` 1:N `Loan` — um membro pode ter vários empréstimos.
 - `Book` 1:N `Loan` — um livro pode ter vários empréstimos ao longo do tempo.
