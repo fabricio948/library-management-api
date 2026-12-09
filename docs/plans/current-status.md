@@ -11,14 +11,16 @@
     - IDs migrados para `UUID` (`UUID.randomUUID()`).
     - Pacote `exception`: `DomainException` + 6 exceções específicas; `Book`, `Loan` e `Fine` lançam exceções de domínio.
     - Demo executável em `LibraryApplication`, incluindo a captura das 6 exceções.
-  - Último commit de código: `fb0fcce` (`refactor: replace generic exceptions with domain exceptions`).
+    - Interface `Identifiable` (`UUID getId()`) implementada por `Book`, `Member`, `Loan` e `Fine`; demo de polimorfismo.
+  - Último commit de código: `5f2e48c` (`refactor: introduce Identifiable contract for domain entities`).
 
-## Próximo bloco — 1.7: interfaces e polimorfismo (proposta)
-Objetivo: entender contratos em Java puro antes de chegar ao Spring.
-- Discutir onde uma interface reduz o acoplamento no domínio.
-- Implementar uma interface pequena e uma segunda implementação, demonstrando polimorfismo na demo.
+## Próximo bloco — 1.8: `records` (proposta)
+Objetivo: criar tipos imutáveis e concisos para visões de dados.
+- Criar um `record` de resumo (ex.: `BookSummary`) com validação no construtor compacto e uma fábrica `from(Book)`.
+- Demonstrar na demo que o record é um **snapshot**: não muda quando o `Book` muda.
+- Atualizar a especificação do domínio.
 - Compilar, rodar a demo e validar.
-- Commit sugerido: `feat: introduce domain interfaces and polymorphism`.
+- Commit sugerido: `feat: add immutable book summary record`.
 
 ## Como retomar
 1. Abrir o projeto no Dev Container (`Ctrl+Shift+P` → **“Dev Containers: Open Folder in Container...”**).
@@ -30,15 +32,15 @@ Objetivo: entender contratos em Java puro antes de chegar ao Spring.
    ```
 3. Iniciar o Claude no container com:
    ```
-   Leia CLAUDE.md e docs/plans/current-status.md e continue do Bloco 1.7.
+   Leia CLAUDE.md e docs/plans/current-status.md e continue do Bloco 1.8.
    ```
 4. Alternativa: continuar na sessão do host; os arquivos são bind mount.
 
 ## Estado do Git
-- Branch de trabalho: `study/domain-exceptions`.
+- Branch de trabalho: `study/interfaces-polymorphism`.
 - Remoto: `origin` → https://github.com/fabricio948/library-management-api.git.
-- Commits locais do bloco: `fb0fcce` (refactor) + o commit de atualização deste status (`docs:`). `origin/main`: `dc6408e`.
-- A branch ainda não foi enviada — o aluno faz o `git push`.
+- Commits locais: Bloco 1.6 em `study/domain-exceptions` (`fb0fcce` + docs) e Bloco 1.7 em `study/interfaces-polymorphism` (`5f2e48c` + este docs). `origin/main`: `dc6408e`.
+- As branches ainda não foram enviadas — o aluno faz o `git push`.
 - `.env` e `prompt-bootcamp-java.md` são locais e ignorados.
 
 ## Lembretes
@@ -46,7 +48,7 @@ Objetivo: entender contratos em Java puro antes de chegar ao Spring.
 - Commit em inglês ao final de cada bloco aprovado; **sem `git push` pelo agente**.
 - UUID já implementado; não voltar para `Long`.
 - Front-end separado + CORS é **backlog** (`docs/specs/frontend-integration.md`), fora das Fases 0–8.
-- Ainda na Fase 1: interfaces/polimorfismo, `records`, coleções e streams, em Java puro.
+- Ainda na Fase 1: `records`, coleções e streams, em Java puro.
 
 ## Responsabilidade deste documento
 **Tipo:** documento do projeto — **não é código** e não é executado.
