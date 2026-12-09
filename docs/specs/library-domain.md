@@ -69,6 +69,26 @@ Representa a multa por atraso na devolução.
 
 > Estas regras são o ponto de partida; evoluções serão registradas aqui antes de virar código.
 
+## Exceções de domínio
+
+As operações proibidas pelas regras de negócio lançam exceções específicas,
+todas herdando de `DomainException` (`RuntimeException`, não verificada):
+
+| Exceção | Quando ocorre |
+|---|---|
+| `MemberInactiveException` | Empréstimo para membro `INACTIVE`. |
+| `BookNotAvailableException` | Empréstimo sem exemplar disponível. |
+| `BookCopyNotBorrowedException` | Devolução de exemplar quando todos já estão no acervo. |
+| `LoanAlreadyReturnedException` | Devolução de empréstimo já `RETURNED`. |
+| `FineNotApplicableException` | Multa para empréstimo não devolvido ou devolvido sem atraso. |
+| `FineAlreadySettledException` | Pagamento ou isenção de multa já `PAID`/`WAIVED`. |
+
+**Erros de contrato de entrada** continuam como `IllegalArgumentException`
+(texto em branco, e-mail inválido, `totalCopies <= 0`, datas nulas ou
+incoerentes) e `NullPointerException` via `Objects.requireNonNull`
+(id, livro, membro ou empréstimo nulo). A distinção: entrada inválida é erro
+de quem chama; exceção de domínio é regra de negócio violada com dados válidos.
+
 ## Identificadores
 - Todas as entidades usam **UUID** (`java.util.UUID`), gerado com `UUID.randomUUID()` na criação.
 - Os IDs são aleatórios, únicos e não sequenciais, no formato `8-4-4-4-12` (ex.: `550e8400-e29b-41d4-a716-446655440000`).

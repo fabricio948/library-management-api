@@ -1,5 +1,8 @@
 package com.library.management.domain;
 
+import com.library.management.exception.BookCopyNotBorrowedException;
+import com.library.management.exception.BookNotAvailableException;
+
 import java.util.Objects;
 import java.util.UUID;
 
@@ -48,14 +51,14 @@ public class Book {
 
     public void borrowCopy() {
         if (!isAvailable()) {
-            throw new IllegalStateException("No copies available for book: " + title);
+            throw new BookNotAvailableException(title);
         }
         availableCopies--;
     }
 
     public void returnCopy() {
         if (availableCopies >= totalCopies) {
-            throw new IllegalStateException("All copies are already in the library for book: " + title);
+            throw new BookCopyNotBorrowedException(title);
         }
         availableCopies++;
     }

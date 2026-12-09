@@ -1,5 +1,8 @@
 package com.library.management.domain;
 
+import com.library.management.exception.LoanAlreadyReturnedException;
+import com.library.management.exception.MemberInactiveException;
+
 import java.time.LocalDate;
 import java.util.Objects;
 import java.util.UUID;
@@ -30,23 +33,20 @@ public class Loan {
         this.loanDate = Objects.requireNonNull(loanDate, "loanDate must not be null");
 
         if (!member.isActive()) {
-            throw new IllegalStateException("Member is not active: " + member.getName());
-        }
-        if (!book.isAvailable()) {
-            throw new IllegalStateException("Book has no available copies: " + book.getTitle());
+            throw new MemberInactiveException(member.getName());
         }
 
         this.dueDate = loanDate.plusDays(LOAN_PERIOD_DAYS);
         this.returnDate = null;
         this.status = LoanStatus.ACTIVE;
 
-        // Reserva o exemplar somente depois de todas as validações.
+        // Book é dono da regra de disponibilidade; borrowCopy lança BookNotAvailableException.
         book.borrowCopy();
     }
 
     public void returnLoan(LocalDate returnDate) {
         if (status == LoanStatus.RETURNED) {
-            throw new IllegalStateException("Loan is already returned: " + id);
+            throw new LoanAlreadyReturnedException(id);
         }
         if (returnDate == null) {
             throw new IllegalArgumentException("returnDate must not be null");

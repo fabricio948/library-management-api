@@ -4,6 +4,13 @@ import com.library.management.domain.Book;
 import com.library.management.domain.Fine;
 import com.library.management.domain.Loan;
 import com.library.management.domain.Member;
+import com.library.management.exception.BookCopyNotBorrowedException;
+import com.library.management.exception.BookNotAvailableException;
+import com.library.management.exception.DomainException;
+import com.library.management.exception.FineAlreadySettledException;
+import com.library.management.exception.FineNotApplicableException;
+import com.library.management.exception.LoanAlreadyReturnedException;
+import com.library.management.exception.MemberInactiveException;
 
 import java.time.LocalDate;
 import java.util.UUID;
@@ -72,5 +79,82 @@ public class LibraryApplication {
         System.out.println("Multa: " + fine);
         fine.pay();
         System.out.println("Após pagamento: " + fine);
+
+        demonstrateDomainExceptions();
+    }
+
+    /**
+     * Demonstra cada exceção de domínio com fixtures próprias.
+     *
+     * <p>Usa dados isolados do caminho feliz para não depender do estado
+     * deixado pelo restante da demo.</p>
+     */
+    private static void demonstrateDomainExceptions() {
+        System.out.println();
+        System.out.println("== Domain exceptions ==");
+
+        Member member = new Member(UUID.randomUUID(), "Grace Hopper", "grace@example.com");
+        Book book = new Book(
+                UUID.randomUUID(),
+                "Refactoring",
+                "Martin Fowler",
+                "9780134757599",
+                "Software Engineering",
+                "",
+                1
+        );
+
+        // 1. Membro inativo não pode pegar empréstimo.
+        member.deactivate();
+        try {
+            new Loan(UUID.randomUUID(), book, member, LocalDate.of(2026, 12, 9));
+        } catch (MemberInactiveException exception) {
+            printCaught(exception);
+        }
+        member.activate();
+
+        // 2. Livro de 1 exemplar já emprestado não tem cópia disponível.
+        Loan loan = new Loan(UUID.randomUUID(), book, member, LocalDate.of(2026, 12, 9));
+        try {
+            new Loan(UUID.randomUUID(), book, member, LocalDate.of(2026, 12, 9));
+        } catch (BookNotAvailableException exception) {
+            printCaught(exception);
+        }
+
+        // 3. Um empréstimo não pode ser devolvido duas vezes.
+        loan.returnLoan(loan.getDueDate().plusDays(2));
+        try {
+            loan.returnLoan(LocalDate.of(2026, 12, 25));
+        } catch (LoanAlreadyReturnedException exception) {
+            printCaught(exception);
+        }
+
+        // 4. Não há exemplar emprestado para devolver.
+        try {
+            book.returnCopy();
+        } catch (BookCopyNotBorrowedException exception) {
+            printCaught(exception);
+        }
+
+        // 5. Multa já paga não pode ser paga de novo.
+        Fine fine = new Fine(UUID.randomUUID(), loan);
+        fine.pay();
+        try {
+            fine.pay();
+        } catch (FineAlreadySettledException exception) {
+            printCaught(exception);
+        }
+
+        // 6. Multa só se aplica a empréstimo devolvido com atraso.
+        Loan activeLoan = new Loan(UUID.randomUUID(), book, member, LocalDate.of(2026, 12, 9));
+        try {
+            new Fine(UUID.randomUUID(), activeLoan);
+        } catch (FineNotApplicableException exception) {
+            printCaught(exception);
+        }
+    }
+
+    private static void printCaught(DomainException exception) {
+        System.out.println(exception.getClass().getSimpleName() + ": " + exception.getMessage());
     }
 }

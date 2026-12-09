@@ -1,5 +1,8 @@
 package com.library.management.domain;
 
+import com.library.management.exception.FineAlreadySettledException;
+import com.library.management.exception.FineNotApplicableException;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.temporal.ChronoUnit;
@@ -28,12 +31,12 @@ public class Fine {
         this.loan = Objects.requireNonNull(loan, "loan must not be null");
 
         if (loan.getStatus() != LoanStatus.RETURNED || loan.getReturnDate() == null) {
-            throw new IllegalStateException("Fine can only be created for a returned loan");
+            throw new FineNotApplicableException("loan was not returned");
         }
 
         long daysLate = ChronoUnit.DAYS.between(loan.getDueDate(), loan.getReturnDate());
         if (daysLate <= 0) {
-            throw new IllegalArgumentException("Loan was not returned late");
+            throw new FineNotApplicableException("loan was not returned late");
         }
 
         this.amount = FINE_PER_DAY
@@ -43,12 +46,12 @@ public class Fine {
     }
 
     public void pay() {
-        ensurePending("pay");
+        ensurePending();
         status = FineStatus.PAID;
     }
 
     public void waive() {
-        ensurePending("waive");
+        ensurePending();
         status = FineStatus.WAIVED;
     }
 
@@ -72,9 +75,9 @@ public class Fine {
         return status;
     }
 
-    private void ensurePending(String action) {
+    private void ensurePending() {
         if (status != FineStatus.PENDING) {
-            throw new IllegalStateException("Cannot " + action + " a fine with status " + status);
+            throw new FineAlreadySettledException(status.name());
         }
     }
 
