@@ -133,7 +133,8 @@ O código Java começa a aparecer na **Fase 1** (`src/main/java/...`), com os pa
 
 ## Estado atual
 - **Fase 0 — Ambiente e estrutura:** concluída.
-- **Fase 1 — Java 25 e OOP:** em andamento — `Book`, `Member`, `Loan` e `Fine`, exceções de domínio, `Identifiable`, `BookSummary` e `LibraryCatalog`; próximo: streams.
+- **Fase 1 — Java 25 e OOP:** concluída — domínio (`Book`, `Member`, `Loan`, `Fine`), exceções, `Identifiable`, `BookSummary`, `LibraryCatalog` e streams.
+- **Fase 2 — Injeção de dependência:** próxima — pacotes `service` e `config` (DI manual antes do Spring).
 - **Evoluções futuras:** front-end Java + HTML/CSS e CORS registrados em [`docs/specs/frontend-integration.md`](docs/specs/frontend-integration.md) como backlog.
 - **Retomada:** o documento local `docs/plans/current-status.md` (não versionado) traz o ponto exato de continuação.
 
